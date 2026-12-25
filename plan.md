@@ -978,11 +978,11 @@ Inicializar o repositório React + TypeScript (`strict`), Tailwind CSS v4, Vites
 5. Criar `vercel.json` (headers `Cache-Control` para assets imutáveis e `sw.js` com `no-cache`) e `.github/workflows/deploy-pages.yml` usando `actions/upload-pages-artifact` e `actions/deploy-pages` com `VITE_BASE_PATH: "/${{ github.event.repository.name }}/"`.
 
 #### Checklist de Validação (Definition of Done — Fase 0)
-- [ ] `npm install` conclui sem erros ou conflitos de peer dependencies.
-- [ ] `npx tsc --noEmit` passa com 0 erros em modo `strict`.
-- [ ] `npm run test` executa `src/utils/__tests__/date.test.ts` com 100% de aprovação.
-- [ ] `npm run build` gera `dist/` contendo `manifest.webmanifest`, `sw.js` e todos os 4 ícones PNG válidos.
-- [ ] `VITE_BASE_PATH=/macropulse/ npm run build` gera caminhos relativos/prefixados corretamente para GitHub Pages.
+- [x] `npm install` conclui sem erros ou conflitos de peer dependencies.
+- [x] `npx tsc --noEmit` passa com 0 erros em modo `strict`.
+- [x] `npm run test` executa `src/utils/__tests__/date.test.ts` com 100% de aprovação.
+- [x] `npm run build` gera `dist/` contendo `manifest.webmanifest`, `sw.js` e todos os 4 ícones PNG válidos.
+- [x] `VITE_BASE_PATH=/macropulse/ npm run build` gera caminhos relativos/prefixados corretamente para GitHub Pages.
 
 ---
 
@@ -1028,10 +1028,10 @@ Implementar toda a persistência local-first com `Dexie.js`, o banco inicial off
    - `resetAllUserData()`: limpa todas as tabelas e reexecuta `ensureTacoSeedLoaded()`.
 
 #### Checklist de Validação (Definition of Done — Fase 1)
-- [ ] `tacoSeed.json` contém `>= 120` alimentos válidos sem `NaN`, valores negativos ou IDs duplicados.
-- [ ] `src/db/__tests__/foodRepo.test.ts` valida seed idempotente, busca sem acento, tolerância a typos, ranking de favoritos/recentes e criação de receita com redução de peso pós-cocção.
-- [ ] `src/db/__tests__/backupService.test.ts` valida round-trip completo Export -> Reset -> Import (restaurando 100% dos registros), rejeição de JSON malformado via Zod e geração de CSV com acentos preservados.
-- [ ] `npx tsc --noEmit`, `npm run test` e `npm run build` passam 100%.
+- [x] `tacoSeed.json` contém `>= 120` alimentos válidos sem `NaN`, valores negativos ou IDs duplicados.
+- [x] `src/db/__tests__/foodRepo.test.ts` valida seed idempotente, busca sem acento, tolerância a typos, ranking de favoritos/recentes e criação de receita com redução de peso pós-cocção.
+- [x] `src/db/__tests__/backupService.test.ts` valida round-trip completo Export -> Reset -> Import (restaurando 100% dos registros), rejeição de JSON malformado via Zod e geração de CSV com acentos preservados.
+- [x] `npx tsc --noEmit`, `npm run test` e `npm run build` passam 100%.
 
 ---
 
