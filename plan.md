@@ -1062,9 +1062,9 @@ Implementar integralmente o motor adaptativo especificado na Seção 4 em códig
 3. Escrever testes determinísticos cobrindo todos os 10 cenários obrigatórios da Seção 4.7, incluindo simulações multi-semanas (28–42 dias) geradas por helpers de teste.
 
 #### Checklist de Validação (Definition of Done — Fase 2)
-- [ ] Todos os arquivos em `src/engine/` possuem zero imports de `react`, `dexie` ou APIs do DOM.
-- [ ] `npm run test` executa todos os 5 arquivos de teste do `tdeeEngine` com 100% de aprovação (cobrindo déficit constante, platô metabólico, pico de +1,5 kg, 4 dias sem pesagem, 2 dias `unlogged`, `incomplete` vs `fasting`, pisos calóricos e os 4 perfis de macros).
-- [ ] `npx tsc --noEmit` e `npm run build` passam sem avisos ou erros.
+- [x] Todos os arquivos em `src/engine/` possuem zero imports de `react`, `dexie` ou APIs do DOM.
+- [x] `npm run test` executa todos os 5 arquivos de teste do `tdeeEngine` com 100% de aprovação (cobrindo déficit constante, platô metabólico, pico de +1,5 kg, 4 dias sem pesagem, 2 dias `unlogged`, `incomplete` vs `fasting`, pisos calóricos e os 4 perfis de macros).
+- [x] `npx tsc --noEmit` e `npm run build` passam sem avisos ou erros.
 
 ---
 
