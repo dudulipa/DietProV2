@@ -43,6 +43,14 @@ describe('normalizeProduct', () => {
     expect(food?.servingSizes).toHaveLength(1);
   });
 
+  it('deixa legíveis as marcas no formato da busca', () => {
+    const brandOf = (brands: unknown) => normalizeProduct({ ...product, brands })?.brand;
+    expect(brandOf(['xx:mae-terra', 'xx:outra'])).toBe('Mae Terra');
+    expect(brandOf(['xx:Nestlé Moça'])).toBe('Nestlé Moça');
+    expect(brandOf([])).toBeUndefined();
+    expect(brandOf('')).toBeUndefined();
+  });
+
   it('descarta produtos sem nome, sem calorias ou com números impossíveis', () => {
     expect(normalizeProduct({ ...product, product_name: '', product_name_pt: undefined })).toBeNull();
     expect(normalizeProduct({ ...product, nutriments: { proteins_100g: 5 } })).toBeNull();
@@ -61,10 +69,20 @@ describe('normalizeProduct', () => {
 
 describe('searchOpenFoodFacts', () => {
   it('filtra inválidos e repetidos', async () => {
-    const fetchMock = vi.fn(async (_url: string) => respond({ products: [product, product, { code: '2' }, null] }));
+    const fetchMock = vi.fn(async (_url: string) => respond({ hits: [product, product, { code: '2' }, null] }));
     vi.stubGlobal('fetch', fetchMock);
     expect(await searchOpenFoodFacts('leite moça', signal)).toHaveLength(1);
-    expect(fetchMock.mock.calls[0]?.[0]).toContain('search_terms=leite+mo%C3%A7a');
+    const url = new URL(fetchMock.mock.calls[0]?.[0] ?? '');
+    expect(url.searchParams.get('q')).toBe('leite moça countries:"en:brazil"');
+  });
+
+  it('não deixa o texto digitado virar operador de busca', async () => {
+    const fetchMock = vi.fn(async (_url: string) => respond({ hits: [] }));
+    vi.stubGlobal('fetch', fetchMock);
+    await searchOpenFoodFacts('Pão "100%" AND brands:x -sal', signal);
+    expect(new URL(fetchMock.mock.calls[0]?.[0] ?? '').searchParams.get('q')).toBe('pão 100 and brands x sal countries:"en:brazil"');
+    expect(await searchOpenFoodFacts('"!?"', signal)).toEqual([]);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 
   it('propaga falha do servidor', async () => {

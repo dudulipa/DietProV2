@@ -17,7 +17,7 @@ const productSchema = z.object({
   code: z.string().min(1),
   product_name: optionalText,
   product_name_pt: optionalText,
-  brands: optionalText,
+  brands: z.union([z.string().transform((list) => list.split(',')), z.array(z.string())]).optional().catch(undefined),
   serving_size: optionalText,
   serving_quantity: optionalAmount,
   nutriments: z
@@ -34,6 +34,13 @@ const productSchema = z.object({
     })
     .catch({}),
 });
+
+/** A busca devolve marcas como "xx:mae-terra"; a consulta por código, como "Nestlé, Moça". */
+function brandName(brands: string[] | undefined): string | undefined {
+  const brand = brands?.[0]?.replace(/^\w\w:/, '').trim();
+  if (!brand || /\p{Lu}/u.test(brand)) return brand || undefined;
+  return brand.replaceAll('-', ' ').replace(/(?<=^|\s)\p{L}/gu, (letter) => letter.toUpperCase());
+}
 
 /** Converte um produto em alimento, ou `null` se faltar nome, calorias ou se os números forem impossíveis. */
 export function normalizeProduct(raw: unknown): FoodItem | null {
@@ -58,7 +65,7 @@ export function normalizeProduct(raw: unknown): FoodItem | null {
     servingSizes.unshift({ id: 'serving', label: '1 porção', grams: roundTo(quantity, 1), isDefault: true });
   }
 
-  const brand = product.brands?.split(',')[0]?.trim() || undefined;
+  const brand = brandName(product.brands);
   const optional = (value: number | undefined, factor = 1) => (value === undefined ? undefined : roundTo(value * factor, 2));
   const now = new Date().toISOString();
   return {
@@ -105,20 +112,17 @@ async function fetchJson(url: string, signal: AbortSignal): Promise<unknown> {
   }
 }
 
+/**
+ * Busca por texto entre produtos vendidos no Brasil. Chamar só a pedido da pessoa: o Open Food Facts
+ * limita a 10 buscas por minuto e bloqueia quem busca a cada tecla.
+ */
 export async function searchOpenFoodFacts(query: string, signal: AbortSignal): Promise<FoodItem[]> {
-  const params = new URLSearchParams({
-    search_terms: query,
-    cc: 'br',
-    lc: 'pt',
-    search_simple: '1',
-    action: 'process',
-    json: '1',
-    page_size: '15',
-    fields: FIELDS,
-  });
-  const body = await fetchJson(`https://world.openfoodfacts.org/cgi/search.pl?${params}`, signal);
-  const { products } = z.object({ products: z.array(z.unknown()).catch([]) }).catch({ products: [] }).parse(body);
-  const foods = products.map(normalizeProduct).filter((food) => food !== null);
+  // O campo aceita sintaxe Lucene: aspas, dois-pontos ou "AND" digitados virariam operadores.
+  const words = query.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  if (!words) return [];
+  const params = new URLSearchParams({ q: `${words} countries:"en:brazil"`, langs: 'pt', page_size: '20', fields: FIELDS });
+  const body = await fetchJson(`https://search.openfoodfacts.org/search?${params}`, signal);
+  const foods = z.object({ hits: z.array(z.unknown()) }).parse(body).hits.map(normalizeProduct).filter((food) => food !== null);
   return [...new Map(foods.map((food) => [food.id, food])).values()];
 }
 

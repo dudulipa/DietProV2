@@ -1,5 +1,5 @@
-import { CloudOff, type LucideIcon, Plus, Search, SearchX, Star } from 'lucide-react';
-import { type ReactNode, useState } from 'react';
+import { CloudOff, Globe, type LucideIcon, Plus, Search, SearchX, Star } from 'lucide-react';
+import { type ReactNode, useRef, useState } from 'react';
 import { Button, IconButton } from '@/components/ui/Button';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { Modal } from '@/components/ui/Modal';
@@ -50,7 +50,12 @@ interface FoodSearchModalProps {
 export function FoodSearchModal({ title, onSelect, onClose, shortcuts, onCreateFood, onCreateRecipe, footer }: FoodSearchModalProps) {
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState<FoodFilter>('all');
-  const { local, online, retryOnline } = useFoodSearch(query, filter);
+  const { local, online, searchOnline } = useFoodSearch(query, filter);
+  const onlineRef = useRef<HTMLElement>(null);
+  const searchFromButton = () => {
+    onlineRef.current?.focus(); // o botão some ao iniciar a busca e levaria o foco junto
+    searchOnline();
+  };
   const term = query.trim();
   const createButton =
     filter === 'recipes'
@@ -73,6 +78,7 @@ export function FoodSearchModal({ title, onSelect, onClose, shortcuts, onCreateF
             enterKeyHint="search"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
+            onKeyDown={(event) => event.key === 'Enter' && online.status === 'ready' && searchOnline()}
             className="min-h-12 w-full rounded-xl border border-border-subtle bg-bg-elevated pr-3.5 pl-11 text-base transition-colors duration-150 focus:border-accent-primary focus:outline-none"
           />
         </div>
@@ -113,8 +119,14 @@ export function FoodSearchModal({ title, onSelect, onClose, shortcuts, onCreateF
       )}
 
       {online.status !== 'idle' && (
-        <section className="mt-5 border-t border-border-subtle pt-4">
-          <h3 className="mb-1 text-sm font-medium text-text-secondary">Resultados online (Open Food Facts)</h3>
+        <section ref={onlineRef} tabIndex={-1} aria-label="Open Food Facts" className="mt-5 border-t border-border-subtle pt-4 outline-none">
+          {online.status === 'ready' ? (
+            <Button variant="secondary" icon={Globe} className="w-full" onClick={searchFromButton}>
+              Buscar no Open Food Facts
+            </Button>
+          ) : (
+            <h3 className="mb-1 text-sm font-medium text-text-secondary">Resultados online (Open Food Facts)</h3>
+          )}
           {online.status === 'loading' && (
             <div role="status" aria-label="Buscando online" className="grid gap-2 pt-2">
               {[1, 2, 3].map((key) => (
@@ -130,7 +142,7 @@ export function FoodSearchModal({ title, onSelect, onClose, shortcuts, onCreateF
           {online.status === 'error' && (
             <div className="flex items-center justify-between gap-3 py-1 text-sm text-text-secondary">
               O Open Food Facts não respondeu.
-              <Button variant="ghost" onClick={retryOnline}>
+              <Button variant="ghost" onClick={searchFromButton}>
                 Tentar de novo
               </Button>
             </div>
