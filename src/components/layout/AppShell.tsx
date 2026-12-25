@@ -1,18 +1,20 @@
-import { Scale } from 'lucide-react';
+import { Scale, Utensils, Zap } from 'lucide-react';
 import { Suspense, useState } from 'react';
 import { Outlet } from 'react-router-dom';
 import { PageSkeleton } from '@/components/ui/Skeleton';
+import { FoodLogFlow, type FoodLogTarget, type FlowStep } from '@/features/diary/FoodLogFlow';
 import { LogWeightModal } from '@/features/weight/LogWeightModal';
 import { useAdaptiveState } from '@/hooks/useAdaptiveState';
 import { useToday } from '@/hooks/useToday';
 import type { UserProfile } from '@/types/domain';
+import { mealSlotForHour } from '@/utils/labels';
 import type { AppData } from './appData';
 import { BottomNav } from './BottomNav';
 import { OfflineBanner } from './OfflineBanner';
 import { type QuickAction, QuickActionSheet } from './QuickActionSheet';
 import { Sidebar } from './Sidebar';
 
-type Overlay = 'actions' | 'weight' | null;
+type Overlay = 'actions' | 'weight' | FoodLogTarget | null;
 
 export function AppShell({ profile }: { profile: UserProfile }) {
   const today = useToday();
@@ -20,7 +22,11 @@ export function AppShell({ profile }: { profile: UserProfile }) {
   const [overlay, setOverlay] = useState<Overlay>(null);
   const close = () => setOverlay(null);
 
+  const logNow = (start: FlowStep) => setOverlay({ date: today, mealSlot: mealSlotForHour(new Date().getHours()), start });
+
   const actions: QuickAction[] = [
+    { label: 'Alimento', description: 'Buscar na tabela, nos seus alimentos ou online', icon: Utensils, onSelect: () => logNow({ type: 'search' }) },
+    { label: 'Lançamento rápido', description: 'Só calorias e macros, sem procurar', icon: Zap, onSelect: () => logNow({ type: 'quickAdd' }) },
     { label: 'Peso', description: 'Pesagem de hoje e medidas', icon: Scale, onSelect: () => setOverlay('weight') },
   ];
 
@@ -31,7 +37,7 @@ export function AppShell({ profile }: { profile: UserProfile }) {
       <main className="mx-auto max-w-5xl px-4 pt-[max(1rem,env(safe-area-inset-top))] pb-28 md:px-8 md:py-6 md:pb-8">
         {data ? (
           <Suspense fallback={<PageSkeleton />}>
-            <Outlet context={{ profile, today, ...data, openWeightLog: () => setOverlay('weight') } satisfies AppData} />
+            <Outlet context={{ profile, today, ...data, openWeightLog: () => setOverlay('weight'), openFoodLog: setOverlay } satisfies AppData} />
           </Suspense>
         ) : (
           <PageSkeleton />
@@ -42,6 +48,7 @@ export function AppShell({ profile }: { profile: UserProfile }) {
       {overlay === 'weight' && data && (
         <LogWeightModal date={today} today={today} unit={profile.weightUnit} logs={data.weightLogs} onClose={close} />
       )}
+      {overlay !== null && typeof overlay === 'object' && <FoodLogFlow {...overlay} onClose={close} />}
     </div>
   );
 }

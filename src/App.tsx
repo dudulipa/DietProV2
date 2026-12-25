@@ -8,6 +8,7 @@ import { ToastContainer } from './components/ui/ToastContainer';
 import { getProfile } from './db/repositories/profileRepo';
 import { ensureTacoSeedLoaded } from './db/seed';
 import { DashboardPage } from './features/dashboard/DashboardPage';
+import { DiaryPage } from './features/diary/DiaryPage';
 import { OnboardingPage } from './features/onboarding/OnboardingPage';
 
 const Loading = () => (
@@ -42,6 +43,7 @@ function AppRoutes() {
     <Routes>
       <Route element={<AppShell profile={profile} />}>
         <Route index element={<DashboardPage />} />
+        <Route path="diary" element={<DiaryPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>

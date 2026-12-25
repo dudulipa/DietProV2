@@ -6,7 +6,8 @@ export interface Toast {
   action?: { label: string; onClick: () => void };
 }
 
-const DURATION_MS = 5000;
+const DURATION_MS = 2500;
+const UNDO_DURATION_MS = 5000;
 
 interface ToastState {
   toasts: Toast[];
@@ -29,7 +30,7 @@ export function showToast(message: string, action?: Toast['action']): void {
   const id = nextId++;
   // Só o mais recente: uma pilha de avisos cobriria a navegação no celular.
   update({ toasts: [{ id, message, action }] });
-  setTimeout(() => dismissToast(id), DURATION_MS);
+  setTimeout(() => dismissToast(id), action ? UNDO_DURATION_MS : DURATION_MS);
 }
 
 export function pushToastHost(host: HTMLElement): () => void {

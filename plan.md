@@ -1154,12 +1154,12 @@ Entregar a experiência de registro alimentar ultrarrápida com busca híbrida (
    - Permite adicionar múltiplos ingredientes buscando do próprio catálogo, definir `recipeServingsCount` (ex.: 4 porções) e opcionalmente `recipeFinalWeightGrams` (ex.: peso final da panela após cozinhar). Mostra resumo ao vivo dos macros totais, por porção e por 100g.
 
 #### Checklist de Validação (Definition of Done — Fase 4)
-- [ ] Busca offline encontra alimentos TACO sem acentos e com pequenos erros de digitação instantaneamente.
-- [ ] Busca online no Open Food Facts funciona com debounce + `AbortController`, sem travar a UI e sem quebrar quando offline.
-- [ ] Usuário consegue registrar alimento com porção prática (ex.: `2 colheres de sopa`), fazer Quick Add, favoritar alimento, criar alimento personalizado, criar receita e copiar refeição de ontem.
-- [ ] Excluir entrada oferece toast "Desfazer" funcional que restaura o item no Dexie.
-- [ ] `src/services/__tests__/openFoodFacts.test.ts` testa parsing de respostas reais/mockadas e fallback de campos ausentes.
-- [ ] `npx tsc --noEmit`, `npm run test` e `npm run build` passam 100%.
+- [x] Busca offline encontra alimentos TACO sem acentos e com pequenos erros de digitação instantaneamente.
+- [x] Busca online no Open Food Facts funciona com debounce + `AbortController`, sem travar a UI e sem quebrar quando offline.
+- [x] Usuário consegue registrar alimento com porção prática (ex.: `2 colheres de sopa`), fazer Quick Add, favoritar alimento, criar alimento personalizado, criar receita e copiar refeição de ontem.
+- [x] Excluir entrada oferece toast "Desfazer" funcional que restaura o item no Dexie.
+- [x] `src/services/__tests__/openFoodFacts.test.ts` testa parsing de respostas reais/mockadas e fallback de campos ausentes.
+- [x] `npx tsc --noEmit`, `npm run test` e `npm run build` passam 100%.
 
 ---
 

@@ -126,5 +126,9 @@ export async function toggleFavorite(food: FoodItem): Promise<void> {
   await db.foods.put({ ...food, isFavorite: !food.isFavorite, updatedAt: new Date().toISOString() });
 }
 
-export const putFood = (food: FoodItem): Promise<string> => db.foods.put(food);
+/** Guarda um resultado online para uso offline, sem tocar no que já existe aqui. */
+export const cacheFood = (food: FoodItem): Promise<void> =>
+  db.transaction('rw', db.foods, async () => {
+    if (!(await db.foods.get(food.id))) await db.foods.add(food);
+  });
 export const deleteFood = (id: string): Promise<void> => db.foods.delete(id);

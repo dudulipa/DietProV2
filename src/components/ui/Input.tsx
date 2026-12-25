@@ -33,7 +33,7 @@ export function Input({ label, hideLabel, hint, error, suffix, className, onChan
           autoComplete="off"
           aria-invalid={error ? true : undefined}
           aria-describedby={note ? `${id}-note` : undefined}
-          className={cx(CONTROL, 'px-3.5', suffix && 'pr-14', error ? 'border-status-warning' : 'border-border-subtle')}
+          className={cx(CONTROL, 'px-3.5', suffix && (suffix.length > 2 ? 'pr-14' : 'pr-9'), error ? 'border-status-warning' : 'border-border-subtle')}
           onChange={(event) => onChange(event.target.value)}
           {...props}
         />

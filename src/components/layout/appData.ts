@@ -1,4 +1,5 @@
 import { useOutletContext } from 'react-router-dom';
+import type { FoodLogTarget } from '@/features/diary/FoodLogFlow';
 import type { CheckInRecord, DateKey, UserProfile, WeightLog } from '@/types/domain';
 import type { AdaptiveEngineOutput } from '@/types/engine';
 
@@ -10,6 +11,7 @@ export interface AppData {
   weightLogs: WeightLog[];
   checkIns: CheckInRecord[];
   openWeightLog: () => void;
+  openFoodLog: (target: FoodLogTarget) => void;
 }
 
 export const useAppData = () => useOutletContext<AppData>();
