@@ -60,10 +60,12 @@ export default defineConfig({
   build: {
     rollupOptions: {
       output: {
-        assetFileNames: ({ originalFileNames }) =>
-          originalFileNames.some((name) => name.includes('tesseract'))
-            ? 'ocr/[name]-[hash][extname]'
-            : 'assets/[name]-[hash][extname]',
+        assetFileNames: ({ originalFileNames }) => {
+          const [source = ''] = originalFileNames;
+          // O Tesseract monta a URL do dicionário a partir da pasta: o nome não pode levar hash.
+          if (source.endsWith('.traineddata.gz')) return 'ocr/[name][extname]';
+          return source.includes('tesseract') ? 'ocr/[name]-[hash][extname]' : 'assets/[name]-[hash][extname]';
+        },
         manualChunks: {
           'vendor-react': ['react', 'react/jsx-runtime', 'react-dom', 'react-dom/client', 'react-router-dom'],
           'vendor-dexie': ['dexie', 'dexie-react-hooks'],

@@ -3,6 +3,7 @@ import { Button } from '@/components/ui/Button';
 import { Input, Select } from '@/components/ui/Input';
 import { Modal } from '@/components/ui/Modal';
 import type { FoodLogEntry, MealSlot } from '@/types/domain';
+import { focusFirstError } from '@/utils/focusFirstError';
 import { MEAL_LABELS, MEAL_SLOTS } from '@/utils/labels';
 import { macroCalories, type NutrientTotals, ZERO_TOTALS } from '@/utils/nutrition';
 import { formatNumber, parseDecimal, toInputValue } from '@/utils/units';
@@ -52,7 +53,7 @@ export function QuickAddModal({ mealSlot: initialSlot, entry, onSubmit, onDelete
 
   const save = async () => {
     setSubmitted(true);
-    if (!total || caloriesError || invalidMacro) return;
+    if (!total || caloriesError || invalidMacro) return focusFirstError();
     await onSubmit({
       ...ZERO_TOTALS,
       ...grams,

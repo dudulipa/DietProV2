@@ -1,4 +1,4 @@
-import { Scale, Utensils, Zap } from 'lucide-react';
+import { Scale, ScanBarcode, ScanText, Utensils, Zap } from 'lucide-react';
 import { Suspense, useState } from 'react';
 import { Outlet } from 'react-router-dom';
 import { PageSkeleton } from '@/components/ui/Skeleton';
@@ -27,6 +27,8 @@ export function AppShell({ profile }: { profile: UserProfile }) {
   const actions: QuickAction[] = [
     { label: 'Alimento', description: 'Buscar na tabela, nos seus alimentos ou online', icon: Utensils, onSelect: () => logNow({ type: 'search' }) },
     { label: 'Lançamento rápido', description: 'Só calorias e macros, sem procurar', icon: Zap, onSelect: () => logNow({ type: 'quickAdd' }) },
+    { label: 'Código de barras', description: 'Ler a embalagem com a câmera', icon: ScanBarcode, onSelect: () => logNow({ type: 'barcode' }) },
+    { label: 'Tabela nutricional', description: 'Fotografar o rótulo e conferir os valores', icon: ScanText, onSelect: () => logNow({ type: 'label' }) },
     { label: 'Peso', description: 'Pesagem de hoje e medidas', icon: Scale, onSelect: () => setOverlay('weight') },
   ];
 

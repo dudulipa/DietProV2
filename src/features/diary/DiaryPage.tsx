@@ -1,5 +1,5 @@
 import { useLiveQuery } from 'dexie-react-hooks';
-import { ChevronDown, Copy, Search, Utensils } from 'lucide-react';
+import { ChevronDown, Copy, ScanBarcode, Search, Utensils } from 'lucide-react';
 import { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useAppData } from '@/components/layout/appData';
@@ -37,6 +37,7 @@ export function DiaryPage() {
 
   const copyLabel = date === today ? 'Copiar de ontem' : 'Copiar do dia anterior';
   const add = (mealSlot: MealSlot) => openFoodLog({ date, mealSlot, start: { type: 'search' } });
+  const likelySlot = mealSlotForHour(new Date().getHours());
 
   const copy = async (slots: MealSlot[]) => {
     const ids = (await Promise.all(slots.map((slot) => copyMeal(previousDate, date, slot)))).flat();
@@ -80,8 +81,15 @@ export function DiaryPage() {
           <div className="mt-4 grid content-start gap-3 lg:mt-0">
             {current.entries.length === 0 && (
               <EmptyState icon={Utensils} title="Nada registrado neste dia ainda">
-                <Button icon={Search} onClick={() => add(mealSlotForHour(new Date().getHours()))}>
+                <Button icon={Search} onClick={() => add(likelySlot)}>
                   Buscar alimento
+                </Button>
+                <Button
+                  variant="secondary"
+                  icon={ScanBarcode}
+                  onClick={() => openFoodLog({ date, mealSlot: likelySlot, start: { type: 'barcode' } })}
+                >
+                  Código de barras
                 </Button>
                 {previous && previous.length > 0 && (
                   <Button variant="secondary" icon={Copy} onClick={() => void copy(MEAL_SLOTS)}>

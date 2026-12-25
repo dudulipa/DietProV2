@@ -6,6 +6,7 @@ import { Input } from '@/components/ui/Input';
 import { Modal } from '@/components/ui/Modal';
 import { computeRecipe, saveRecipe } from '@/db/repositories/foodRepo';
 import type { FoodItem, RecipeIngredient } from '@/types/domain';
+import { focusFirstError } from '@/utils/focusFirstError';
 import { scaleNutrients } from '@/utils/nutrition';
 import { formatNumber, parseDecimal, toInputValue } from '@/utils/units';
 import { CustomFoodModal } from './CustomFoodModal';
@@ -64,7 +65,7 @@ export function RecipeBuilderModal({ recipe, onSaved, onClose }: RecipeBuilderMo
 
   const save = async () => {
     setSubmitted(true);
-    if (!isValid) return;
+    if (!isValid) return focusFirstError();
     onSaved(await saveRecipe({ name: name.trim(), ingredients, servingsCount, finalWeightGrams }, recipe));
   };
 

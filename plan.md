@@ -1198,10 +1198,10 @@ Implementar o módulo lazy-loaded de visão computacional no navegador: leitor d
    - Ao salvar, grava o `FoodItem` no Dexie (`source: 'custom'`) e oferece registro imediato no diário.
 
 #### Checklist de Validação (Definition of Done — Fase 5)
-- [ ] `src/features/scanner/__tests__/anvisaParser.test.ts` passa com 100% de cobertura sobre rótulos RDC 429/2020 (2 colunas), RDC 360/2003 (1 coluna), conversão `kJ -> kcal`, ruído de OCR e alerta de divergência calórica.
-- [ ] `npm run build` confirma nos logs do Rollup que `tesseract.js` e `@zxing/browser` estão em chunks separados (lazy-loaded) e **não** fazem parte do chunk `index-*.js`.
-- [ ] Permissões negadas ou ambiente sem câmera exibem fallback limpo de digitação manual (Barcode) e upload de imagem (OCR) sem unhandled rejections.
-- [ ] `npx tsc --noEmit`, `npm run test` e `npm run build` passam 100%.
+- [x] `src/features/scanner/__tests__/anvisaParser.test.ts` passa com 100% de cobertura sobre rótulos RDC 429/2020 (2 colunas), RDC 360/2003 (1 coluna), conversão `kJ -> kcal`, ruído de OCR e alerta de divergência calórica.
+- [x] `npm run build` confirma nos logs do Rollup que `tesseract.js` e `@zxing/browser` estão em chunks separados (lazy-loaded) e **não** fazem parte do chunk `index-*.js`.
+- [x] Permissões negadas ou ambiente sem câmera exibem fallback limpo de digitação manual (Barcode) e upload de imagem (OCR) sem unhandled rejections.
+- [x] `npx tsc --noEmit`, `npm run test` e `npm run build` passam 100%.
 
 ---
 
