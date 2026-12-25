@@ -12,6 +12,8 @@ import { type DraftErrors, planFromDraft, type ProfileDraft, RATE_RANGES } from 
 export interface FieldsProps {
   draft: ProfileDraft;
   today: DateKey;
+  /** Gasto já aprendido, para as prévias fora do onboarding. */
+  tdee?: number;
   onChange: (changes: Partial<ProfileDraft>) => void;
 }
 
@@ -109,8 +111,8 @@ export function AboutFields({ draft, errors, onChange, withWeight }: AboutFields
   );
 }
 
-export function GoalFields({ draft, today, onChange }: FieldsProps) {
-  const plan = planFromDraft(draft, today);
+export function GoalFields({ draft, today, tdee, onChange }: FieldsProps) {
+  const plan = planFromDraft(draft, today, tdee);
   return (
     <div className="grid gap-6">
       <RadioCards<GoalType>
@@ -196,13 +198,13 @@ function RateSlider({
   );
 }
 
-export function MacroFields({ draft, today, onChange }: FieldsProps) {
+export function MacroFields({ draft, today, tdee, onChange }: FieldsProps) {
   return (
     <RadioCards<MacroPreference>
       label="Preferência de macros"
       value={draft.macroPreference}
       options={optionsFrom(MACRO_LABELS).map((option) => {
-        const plan = planFromDraft({ ...draft, macroPreference: option.value }, today);
+        const plan = planFromDraft({ ...draft, macroPreference: option.value }, today, tdee);
         return { ...option, extra: plan && <MacroSplit targets={plan.targets} className="mt-3" /> };
       })}
       onChange={(macroPreference) => onChange({ macroPreference })}
@@ -210,15 +212,32 @@ export function MacroFields({ draft, today, onChange }: FieldsProps) {
   );
 }
 
-export function CheckInDayField({ draft, onChange }: Pick<FieldsProps, 'draft' | 'onChange'>) {
+export const CustomTdeeField = ({ draft, errors, onChange }: Pick<AboutFieldsProps, 'draft' | 'errors' | 'onChange'>) => (
+  <Input
+    label="Já conheço meu gasto diário (opcional)"
+    hint="Se você já acompanhou seu TDEE em outro app, comece por ele."
+    inputMode="numeric"
+    suffix="kcal"
+    value={draft.customTdee}
+    error={errors.customTdee}
+    onChange={(customTdee) => onChange({ customTdee })}
+  />
+);
+
+interface CheckInDayFieldProps {
+  value: DayOfWeek;
+  onChange: (day: DayOfWeek) => void;
+}
+
+export function CheckInDayField({ value, onChange }: CheckInDayFieldProps) {
   return (
     <Select
       label="Dia do check-in semanal"
       hint="Uma vez por semana o app mostra o que aprendeu e propõe a nova meta."
-      value={String(draft.checkInDay)}
+      value={String(value)}
       // Semana começando na segunda, como no calendário brasileiro de rotina.
       options={([1, 2, 3, 4, 5, 6, 0] as const).map((day) => ({ value: String(day), label: WEEKDAY_LABELS[day] }))}
-      onChange={(day) => onChange({ checkInDay: Number(day) as DayOfWeek })}
+      onChange={(day) => onChange(Number(day) as DayOfWeek)}
     />
   );
 }

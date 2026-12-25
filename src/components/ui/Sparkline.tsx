@@ -1,9 +1,12 @@
+import { cx } from '@/utils/cx';
+
 interface SparklineProps {
   label: string;
   values: number[];
   /** Faixa mínima do eixo, para que oscilações pequenas não pareçam saltos. */
   minRange: number;
   dashed?: boolean;
+  className?: string;
 }
 
 const WIDTH = 320;
@@ -12,7 +15,7 @@ const PAD_Y = 12;
 const PAD_RIGHT = 14;
 
 /** Linha que sangra até a borda esquerda do card e termina no valor de hoje. */
-export function Sparkline({ label, values, minRange, dashed }: SparklineProps) {
+export function Sparkline({ label, values, minRange, dashed, className }: SparklineProps) {
   const series = values.length > 1 ? values : [values[0] ?? 0, values[0] ?? 0];
   const middle = (Math.max(...series) + Math.min(...series)) / 2;
   const range = Math.max(minRange, Math.max(...series) - Math.min(...series));
@@ -24,8 +27,8 @@ export function Sparkline({ label, values, minRange, dashed }: SparklineProps) {
   const end = points.at(-1) ?? { x: 0, y: 0 };
 
   return (
-    <div role="img" aria-label={label} className="relative">
-      <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} preserveAspectRatio="none" className="block h-18 w-full" aria-hidden>
+    <div role="img" aria-label={label} className={cx('relative min-h-18', className)}>
+      <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} preserveAspectRatio="none" className="absolute inset-0 size-full" aria-hidden>
         <path
           d={line}
           fill="none"

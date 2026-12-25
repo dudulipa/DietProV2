@@ -1,5 +1,5 @@
 import { useLiveQuery } from 'dexie-react-hooks';
-import { useEffect, useState } from 'react';
+import { lazy, useEffect, useState } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { AppShell } from './components/layout/AppShell';
@@ -10,6 +10,11 @@ import { ensureTacoSeedLoaded } from './db/seed';
 import { DashboardPage } from './features/dashboard/DashboardPage';
 import { DiaryPage } from './features/diary/DiaryPage';
 import { OnboardingPage } from './features/onboarding/OnboardingPage';
+import { SettingsPage } from './features/settings/SettingsPage';
+import { WeightPage } from './features/weight/WeightPage';
+
+// Recharts só é baixado por quem abre os gráficos.
+const AnalyticsPage = lazy(() => import('./features/analytics/AnalyticsPage').then((module) => ({ default: module.AnalyticsPage })));
 
 const Loading = () => (
   <main className="mx-auto max-w-5xl px-4 py-6 md:px-8">
@@ -44,6 +49,9 @@ function AppRoutes() {
       <Route element={<AppShell profile={profile} />}>
         <Route index element={<DashboardPage />} />
         <Route path="diary" element={<DiaryPage />} />
+        <Route path="weight" element={<WeightPage />} />
+        <Route path="analytics" element={<AnalyticsPage />} />
+        <Route path="settings" element={<SettingsPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>

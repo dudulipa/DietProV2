@@ -5,10 +5,12 @@ import { computeAdaptiveState } from '@/engine';
 import type { CheckInRecord, DateKey, UserProfile, WeightLog } from '@/types/domain';
 import type { AdaptiveEngineOutput } from '@/types/engine';
 
-interface AdaptiveData {
+export interface AdaptiveData {
   adaptive: AdaptiveEngineOutput;
   weightLogs: WeightLog[];
   checkIns: CheckInRecord[];
+  /** Recalcula o histórico com outro perfil, para prever uma mudança antes de salvá-la. */
+  simulate: (profile: UserProfile) => AdaptiveEngineOutput;
 }
 
 /** Liga o Dexie ao motor: qualquer registro novo ou editado recalcula a linha do tempo inteira. */
@@ -21,7 +23,8 @@ export function useAdaptiveState(profile: UserProfile, today: DateKey): Adaptive
 
   return useMemo(() => {
     if (!foodLogs || !dayLogs || !weightLogs || !checkIns) return undefined;
-    const adaptive = computeAdaptiveState({ profile, foodLogs, dayLogs, weightLogs, checkIns, today });
-    return { adaptive, weightLogs, checkIns };
+    const simulate = (candidate: UserProfile) =>
+      computeAdaptiveState({ profile: candidate, foodLogs, dayLogs, weightLogs, checkIns, today });
+    return { adaptive: simulate(profile), weightLogs, checkIns, simulate };
   }, [profile, foodLogs, dayLogs, weightLogs, checkIns, today]);
 }

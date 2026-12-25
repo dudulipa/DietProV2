@@ -48,10 +48,12 @@ const formatWith = (options: Intl.DateTimeFormatOptions) => {
 /** 25/12 */
 export const formatDayMonth = formatWith({ day: '2-digit', month: '2-digit' });
 /** 25 de dez. */
+export const formatNumericDate = formatWith({ day: '2-digit', month: '2-digit', year: 'numeric' });
 export const formatShortDate = formatWith({ day: 'numeric', month: 'short' });
 /** sexta-feira, 25 de dezembro */
 export const formatLongDate = formatWith({ weekday: 'long', day: 'numeric', month: 'long' });
 /** sex., 25 de dez. de 2026 */
+export const formatMediumDate = formatWith({ day: 'numeric', month: 'short', year: 'numeric' });
 export const formatFullDate = formatWith({ weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
 
 export function formatRelativeDate(key: DateKey, today: DateKey): string {

@@ -83,6 +83,12 @@ export const CONFIDENCE_LABELS: Record<TdeeConfidence, { title: string; descript
   high: { title: 'Alta', description: 'Registros suficientes: o gasto é calculado a partir do que você comeu e pesou.' },
 };
 
+/** Tom do Badge para cada nível de confiança. */
+export const CONFIDENCE_TONE = { bootstrapping: 'accent', low: 'neutral', medium: 'warning', high: 'positive' } as const satisfies Record<
+  TdeeConfidence,
+  string
+>;
+
 export const SOURCE_LABELS: Record<FoodSource, string> = {
   taco: 'TACO',
   openfoodfacts: 'Open Food Facts',

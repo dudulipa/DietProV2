@@ -1255,11 +1255,11 @@ Completar o ciclo adaptativo visual: tela de Peso & Medidas, Dashboard "Hoje" ri
    - Zona de Perigo: Resetar dados com confirmação dupla e botão prévio para baixar backup JSON.
 
 #### Checklist de Validação (Definition of Done — Fase 6)
-- [ ] Todos os 4 gráficos em Analytics renderizam corretamente em mobile (`375px`) e desktop (`1280px`), respondem ao filtro `7d`/`30d`/`90d`/`Tudo` e exibem estado vazio amigável com poucos dados.
-- [ ] Fluxo de Check-In Semanal recalcula metas, salva `CheckInRecord` no histórico e atualiza imediatamente o Dashboard e o Diário.
-- [ ] Alterar unidade `kg` <-> `lb` em Configurações atualiza todos os displays e inputs sem alterar os valores canônicos em kg armazenados no Dexie.
-- [ ] Exportar JSON -> Resetar Dados -> Importar JSON restaura perfil, histórico alimentar, pesos e check-ins intactos.
-- [ ] `npx tsc --noEmit`, `npm run test` e `npm run build` passam 100%.
+- [x] Todos os 4 gráficos em Analytics renderizam corretamente em mobile (`375px`) e desktop (`1280px`), respondem ao filtro `7d`/`30d`/`90d`/`Tudo` e exibem estado vazio amigável com poucos dados.
+- [x] Fluxo de Check-In Semanal recalcula metas, salva `CheckInRecord` no histórico e atualiza imediatamente o Dashboard e o Diário.
+- [x] Alterar unidade `kg` <-> `lb` em Configurações atualiza todos os displays e inputs sem alterar os valores canônicos em kg armazenados no Dexie.
+- [x] Exportar JSON -> Resetar Dados -> Importar JSON restaura perfil, histórico alimentar, pesos e check-ins intactos.
+- [x] `npx tsc --noEmit`, `npm run test` e `npm run build` passam 100%.
 
 ---
 

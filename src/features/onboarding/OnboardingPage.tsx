@@ -3,11 +3,11 @@ import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Logo } from '@/components/layout/Logo';
 import { Button } from '@/components/ui/Button';
-import { Input } from '@/components/ui/Input';
 import { MacroSplit } from '@/components/ui/MacroSplit';
 import { createProfile } from '@/db/repositories/profileRepo';
-import { AboutFields, CheckInDayField, GoalFields, MacroFields } from '@/features/profile/ProfileFields';
+import { AboutFields, CheckInDayField, CustomTdeeField, GoalFields, MacroFields } from '@/features/profile/ProfileFields';
 import { EMPTY_DRAFT, type InitialPlan, planFromDraft, type ProfileDraft, validateDraft } from '@/features/profile/profileDraft';
+import { RestoreBackupButton } from '@/features/settings/RestoreBackup';
 import { useToday } from '@/hooks/useToday';
 import { cx } from '@/utils/cx';
 import { formatNumber } from '@/utils/units';
@@ -98,20 +98,18 @@ export function OnboardingPage() {
           <p className="mt-1.5 mb-6 text-pretty text-text-secondary">{description}</p>
 
           {step === 0 && <AboutFields draft={draft} today={today} errors={showErrors ? errors : {}} onChange={change} withWeight />}
+          {step === 0 && (
+            <div className="mt-6 flex flex-wrap items-center gap-x-2 text-sm text-text-secondary">
+              Já usava o MacroPulse?
+              <RestoreBackupButton variant="ghost" label="Restaurar um backup" className="px-2 text-text-primary!" isFirstUse />
+            </div>
+          )}
           {step === 1 && <GoalFields draft={draft} today={today} onChange={change} />}
           {step === 2 && (
             <div className="grid gap-6">
               <MacroFields draft={draft} today={today} onChange={change} />
-              <CheckInDayField draft={draft} onChange={change} />
-              <Input
-                label="Já conheço meu gasto diário (opcional)"
-                hint="Se você já acompanhou seu TDEE em outro app, comece por ele."
-                inputMode="numeric"
-                suffix="kcal"
-                value={draft.customTdee}
-                error={errors.customTdee}
-                onChange={(customTdee) => change({ customTdee })}
-              />
+              <CheckInDayField value={draft.checkInDay} onChange={(checkInDay) => change({ checkInDay })} />
+              <CustomTdeeField draft={draft} errors={errors} onChange={change} />
             </div>
           )}
           {isSummary && plan && <OnboardingStepSummary plan={plan} />}

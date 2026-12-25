@@ -44,9 +44,11 @@ export function LogWeightModal({ date: initialDate, today, unit, logs, onClose }
     setSubmitted(true);
     const weight = parseDecimal(fields.weight);
     if (weight === null || errors.weight || errors.waist || errors.bodyFat) return;
+    // O campo mostra o peso arredondado: sem edição, o valor em kg guardado não pode mudar.
+    const untouched = existing && fields.weight === fieldsFor(existing).weight;
     await saveWeight({
       date,
-      weightKg: unitToKg(weight, unit),
+      weightKg: untouched ? existing.weightKg : unitToKg(weight, unit),
       waistCm: waist ?? undefined,
       bodyFatPercent: bodyFat ?? undefined,
       note: existing?.note,

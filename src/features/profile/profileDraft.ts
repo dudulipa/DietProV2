@@ -29,6 +29,8 @@ export interface ProfileDraft {
   macroPreference: MacroPreference;
   checkInDay: DayOfWeek;
   customTdee: string;
+  /** Peso a manter já definido no perfil; sem ele, vale o peso atual. */
+  maintenanceAnchorKg?: number;
 }
 
 export const EMPTY_DRAFT: ProfileDraft = {
@@ -66,6 +68,7 @@ export function draftFromProfile(profile: UserProfile, trendWeightKg: number): P
     macroPreference: profile.macroPreference,
     checkInDay: profile.checkInDay,
     customTdee: toInputValue(profile.customTdeeOverride, 0),
+    maintenanceAnchorKg: profile.maintenanceAnchorKg,
   };
 }
 
@@ -114,8 +117,11 @@ export interface InitialPlan extends TargetResult {
   >;
 }
 
-/** Plano ao vivo a partir do formulário, ou `null` enquanto faltar algum dado. */
-export function planFromDraft(draft: ProfileDraft, today: DateKey): InitialPlan | null {
+/**
+ * Plano ao vivo a partir do formulário, ou `null` enquanto faltar algum dado.
+ * `tdee` é o gasto já aprendido; sem ele, vale a estimativa por fórmula.
+ */
+export function planFromDraft(draft: ProfileDraft, today: DateKey, tdee?: number): InitialPlan | null {
   const errors = validateDraft(draft, today);
   if (Object.keys(errors).length > 0 || !draft.sex) return null;
 
@@ -129,12 +135,31 @@ export function planFromDraft(draft: ProfileDraft, today: DateKey): InitialPlan 
     activityLevel: draft.activityLevel,
     goalType: draft.goalType,
     weeklyRatePercent: sign * draft.ratePercent || 0,
-    maintenanceAnchorKg: draft.goalType === 'maintain' ? weightKg : undefined,
+    maintenanceAnchorKg: draft.goalType === 'maintain' ? (draft.maintenanceAnchorKg ?? weightKg) : undefined,
     macroPreference: draft.macroPreference,
     customTdeeOverride: parseDecimal(draft.customTdee) ?? undefined,
     checkInDay: draft.checkInDay,
     weightUnit: draft.weightUnit,
   };
   const bootstrapTdee = calculateBootstrapTdee({ ...fields, initialWeightKg: weightKg }, yearOf(today));
-  return { weightKg, bootstrapTdee, fields, ...calculateTargets(fields, bootstrapTdee, weightKg) };
+  return { weightKg, bootstrapTdee, fields, ...calculateTargets(fields, tdee ?? bootstrapTdee, weightKg) };
+}
+
+const BODY_FIELDS = ['sex', 'birthYear', 'heightCm', 'activityLevel', 'customTdeeOverride'] as const;
+const GOAL_FIELDS = ['goalType', 'weeklyRatePercent', 'macroPreference'] as const;
+
+/**
+ * Perfil com as edições aplicadas, ainda com as metas antigas. A estimativa inicial só é refeita
+ * quando muda algo que entra na fórmula, e sempre sobre o peso do primeiro dia.
+ */
+export function reviseProfile(profile: UserProfile, fields: InitialPlan['fields'], today: DateKey) {
+  const bodyChanged = BODY_FIELDS.some((key) => fields[key] !== profile[key]);
+  const revised: UserProfile = {
+    ...profile,
+    ...fields,
+    bootstrapTdee: bodyChanged
+      ? calculateBootstrapTdee({ ...fields, initialWeightKg: profile.initialWeightKg }, yearOf(today))
+      : profile.bootstrapTdee,
+  };
+  return { revised, affectsTargets: bodyChanged || GOAL_FIELDS.some((key) => fields[key] !== profile[key]) };
 }

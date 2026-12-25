@@ -2,16 +2,10 @@ import { ChevronDown } from 'lucide-react';
 import { useId, useState } from 'react';
 import { Badge } from '@/components/ui/Badge';
 import { Sparkline } from '@/components/ui/Sparkline';
-import type { TdeeConfidence } from '@/types/domain';
 import type { AdaptiveEngineOutput } from '@/types/engine';
 import { cx } from '@/utils/cx';
-import { CONFIDENCE_LABELS } from '@/utils/labels';
+import { CONFIDENCE_LABELS, CONFIDENCE_TONE } from '@/utils/labels';
 import { formatNumber, formatSigned } from '@/utils/units';
-
-const CONFIDENCE_TONE = { bootstrapping: 'accent', low: 'neutral', medium: 'warning', high: 'positive' } as const satisfies Record<
-  TdeeConfidence,
-  string
->;
 
 const Delta = ({ label, value }: { label: string; value: number }) => (
   <div>
@@ -29,7 +23,7 @@ export function TdeeHeroCard({ adaptive, className }: { adaptive: AdaptiveEngine
 
   return (
     <section className={cx('flex flex-col overflow-hidden rounded-2xl border border-border-subtle bg-bg-surface', className)}>
-      <div className="flex-1 p-4 sm:p-5">
+      <div className="p-4 sm:p-5">
         <header className="flex items-center justify-between gap-3">
           <h2 className="text-sm font-semibold tracking-wider text-text-secondary uppercase">Gasto diário</h2>
           <button
@@ -68,6 +62,7 @@ export function TdeeHeroCard({ adaptive, className }: { adaptive: AdaptiveEngine
         values={recent}
         minRange={120}
         dashed={learning}
+        className="flex-1"
       />
     </section>
   );

@@ -131,4 +131,7 @@ export const cacheFood = (food: FoodItem): Promise<void> =>
   db.transaction('rw', db.foods, async () => {
     if (!(await db.foods.get(food.id))) await db.foods.add(food);
   });
+/** Alimentos personalizados e receitas do usuário. */
+export const listOwnFoods = (): Promise<FoodItem[]> => db.foods.where('source').anyOf('custom', 'recipe').toArray();
+
 export const deleteFood = (id: string): Promise<void> => db.foods.delete(id);
