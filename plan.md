@@ -1289,11 +1289,11 @@ Realizar auditoria técnica completa de performance, acessibilidade, experiênci
    - Passo a passo direto para deploy na **Vercel** (zero-config) e **GitHub Pages** (via workflow `.github/workflows/deploy-pages.yml`).
 
 #### Checklist de Validação (Definition of Done — Fase 7)
-- [ ] Zero ocorrências de `TODO`, `FIXME`, `@ts-ignore`, `@ts-expect-error` ou `: any` em `src/`.
-- [ ] `npx tsc --noEmit` passa com 0 erros.
-- [ ] `npm run test` passa 100% em todas as suítes (utils, db, engine, openFoodFacts, anvisaParser).
-- [ ] `npm run build` e `VITE_BASE_PATH=/macropulse/ npm run build` completam sem erros e com chunks devidamente separados.
-- [ ] `README.md` criado e revisado.
+- [x] Zero ocorrências de `TODO`, `FIXME`, `@ts-ignore`, `@ts-expect-error` ou `: any` em `src/`.
+- [x] `npx tsc --noEmit` passa com 0 erros.
+- [x] `npm run test` passa 100% em todas as suítes (utils, db, engine, openFoodFacts, anvisaParser).
+- [x] `npm run build` e `VITE_BASE_PATH=/macropulse/ npm run build` completam sem erros e com chunks devidamente separados.
+- [x] `README.md` criado e revisado.
 
 ---
 

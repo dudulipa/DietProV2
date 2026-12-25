@@ -73,7 +73,7 @@ export function FoodLogFlow({ date, mealSlot, start, onClose }: FoodLogTarget & 
             shortcuts={[
               { icon: Zap, label: 'Rápido', name: 'Lançamento rápido', onClick: () => push({ type: 'quickAdd' }) },
               { icon: ScanBarcode, label: 'Código', name: 'Ler código de barras', onClick: () => push({ type: 'barcode' }) },
-              { icon: ScanText, label: 'Rótulo', name: 'Ler tabela nutricional', onClick: () => push({ type: 'label' }) },
+              { icon: ScanText, label: 'Rótulo', name: 'Ler rótulo nutricional', onClick: () => push({ type: 'label' }) },
             ]}
             onSelect={(food) => {
               void cacheFood(food);

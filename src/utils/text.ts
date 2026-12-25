@@ -9,7 +9,7 @@ export const normalizeText = (text: string): string =>
 export const tokenize = (text: string): string[] => [...new Set(normalizeText(text).split(' ').filter(Boolean))];
 
 /** Verdadeiro se `a` e `b` diferem por no máximo uma inserção, remoção ou troca. */
-export function withinOneEdit(a: string, b: string): boolean {
+function withinOneEdit(a: string, b: string): boolean {
   if (Math.abs(a.length - b.length) > 1) return false;
   let i = 0;
   while (i < a.length && a[i] === b[i]) i++;

@@ -18,7 +18,7 @@ export function scaleNutrients(per100g: NutrientsPer100g, grams: number): Nutrie
   };
 }
 
-export const addTotals = (a: NutrientTotals, b: NutrientTotals): NutrientTotals => ({
+const addTotals = (a: NutrientTotals, b: NutrientTotals): NutrientTotals => ({
   calories: a.calories + b.calories,
   protein: a.protein + b.protein,
   carbs: a.carbs + b.carbs,

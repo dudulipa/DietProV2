@@ -4,7 +4,7 @@ import { PageHeader } from '@/components/layout/PageHeader';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { EmptyState } from '@/components/ui/EmptyState';
-import { formatFullDate, formatMediumDate, formatRelativeDate, yearOf } from '@/utils/date';
+import { formatMediumDate, formatRelativeDate, yearOf } from '@/utils/date';
 import { formatNumber, formatWeight, formatWeightDelta } from '@/utils/units';
 import { WeightTrendSummary } from './WeightTrendSummary';
 
@@ -61,10 +61,10 @@ export function WeightPage() {
                         {/* O botão cobre a linha inteira, mantendo a semântica de tabela. */}
                         <button
                           type="button"
-                          aria-label={`Editar pesagem de ${formatFullDate(log.date)}`}
                           onClick={() => openWeightLog(log.date)}
                           className="text-left before:absolute before:inset-0 focus-visible:outline-none focus-visible:before:rounded-lg focus-visible:before:outline-2 focus-visible:before:-outline-offset-2 focus-visible:before:outline-accent-primary"
                         >
+                          <span className="sr-only">Editar pesagem de </span>
                           {yearOf(log.date) === yearOf(today) ? formatRelativeDate(log.date, today) : formatMediumDate(log.date)}
                           {extras.length > 0 && <span className="block text-xs text-text-secondary">{extras.join(', ')}</span>}
                         </button>

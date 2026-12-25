@@ -3,6 +3,7 @@ import { lazy, useEffect, useState } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { AppShell } from './components/layout/AppShell';
+import { OfflineBanner } from './components/layout/OfflineBanner';
 import { PageSkeleton } from './components/ui/Skeleton';
 import { ToastContainer } from './components/ui/ToastContainer';
 import { getProfile } from './db/repositories/profileRepo';
@@ -39,7 +40,16 @@ function AppRoutes() {
   if (!profile?.onboardingCompleted) {
     return (
       <Routes>
-        <Route path="/onboarding" element={<OnboardingPage />} />
+        <Route
+          path="/onboarding"
+          element={
+            <>
+              {/* Também registra o service worker: o app abre offline já a partir da primeira visita. */}
+              <OfflineBanner />
+              <OnboardingPage />
+            </>
+          }
+        />
         <Route path="*" element={<Navigate to="/onboarding" replace />} />
       </Routes>
     );

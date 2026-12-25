@@ -49,7 +49,7 @@ export const findFoodByBarcode = (barcode: string): Promise<FoodItem | undefined
 export type FoodDraft = Pick<FoodItem, 'name' | 'brand' | 'barcode' | 'unitType' | 'per100g' | 'servingSizes'>;
 
 /** Preenche campos de busca e metadados; com `existing`, preserva favorito e histórico de uso. */
-export function buildFood(draft: FoodDraft, source: FoodSource, existing?: FoodItem): FoodItem {
+function buildFood(draft: FoodDraft, source: FoodSource, existing?: FoodItem): FoodItem {
   const now = new Date().toISOString();
   return {
     isFavorite: false,

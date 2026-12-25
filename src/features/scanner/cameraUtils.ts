@@ -1,4 +1,4 @@
-export const isCameraSupported = (): boolean => window.isSecureContext && Boolean(navigator.mediaDevices?.getUserMedia);
+const isCameraSupported = (): boolean => window.isSecureContext && Boolean(navigator.mediaDevices?.getUserMedia);
 
 export async function openCamera(size: { width: number; height: number }): Promise<MediaStream> {
   if (!isCameraSupported()) throw new DOMException('Câmera indisponível', 'NotSupportedError');

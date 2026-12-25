@@ -6,7 +6,7 @@ const VARIANTS = {
   primary: 'bg-accent-primary text-bg-base hover:bg-accent-primary-hover font-semibold',
   secondary: 'bg-bg-elevated text-text-primary border border-border-subtle hover:border-border-strong font-medium',
   ghost: 'text-text-secondary hover:text-text-primary hover:bg-bg-elevated font-medium',
-  danger: 'bg-status-danger/12 text-status-danger border border-status-danger/40 hover:bg-status-danger/20 font-semibold',
+  danger: 'bg-status-danger/6 text-status-danger border border-status-danger/40 hover:border-status-danger font-semibold',
 };
 
 const SIZES = {
