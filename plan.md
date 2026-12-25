@@ -1107,10 +1107,10 @@ Construir a biblioteca interna de componentes UI (Dark Mode Premium), o Shell re
 2. **Garantia de inicialização:** no arranque do `App.tsx`, invocar `ensureTacoSeedLoaded()` exibindo skeleton discreto até pronto.
 
 #### Checklist de Validação (Definition of Done — Fase 3)
-- [ ] Ao abrir o app pela primeira vez (IndexedDB vazio), usuário é direcionado ao Onboarding e consegue completá-lo em mobile (`375px`) e desktop (`1280px`) sem overflow horizontal.
-- [ ] Ao concluir o Onboarding, `UserProfile` e o `WeightLog` inicial são persistidos no Dexie e permanecem após recarregar a página.
-- [ ] BottomNav aparece apenas em `< 768px` com área de toque `>= 44px` e botão central `+` abrindo o `QuickActionSheet`; Sidebar aparece em `>= 768px`.
-- [ ] `npx tsc --noEmit`, `npm run test` e `npm run build` passam 100%.
+- [x] Ao abrir o app pela primeira vez (IndexedDB vazio), usuário é direcionado ao Onboarding e consegue completá-lo em mobile (`375px`) e desktop (`1280px`) sem overflow horizontal.
+- [x] Ao concluir o Onboarding, `UserProfile` e o `WeightLog` inicial são persistidos no Dexie e permanecem após recarregar a página.
+- [x] BottomNav aparece apenas em `< 768px` com área de toque `>= 44px` e botão central `+` abrindo o `QuickActionSheet`; Sidebar aparece em `>= 768px`.
+- [x] `npx tsc --noEmit`, `npm run test` e `npm run build` passam 100%.
 
 ---
 
